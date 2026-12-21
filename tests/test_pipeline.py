@@ -20,8 +20,8 @@ def test_dataset_meets_brief_requirements(R):
 
 def test_known_error_reading_is_exactly_four_percent_and_accepted(R):
     a = R["A_faulty"]
-    assert a["percent"] == pytest.approx(4.0, abs=1e-3)   # CSV keeps 4 decimals and a["passed"]
-
+    assert a["percent"] == pytest.approx(4.0, abs=1e-3)
+    assert a["passed"] is True
 
 def test_extrapolation_is_flagged_and_less_reliable(R):
     assert R["B_interp"]["kind"] == "interpolation" and R["B_extrap"]["kind"] == "extrapolation"
